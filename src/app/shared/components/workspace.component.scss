@@ -1,0 +1,40 @@
+/* ============================================================
+   Workspace Layout: Chat (left) + Preview (right)
+   ============================================================ */
+
+.workspace {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+
+  &__chat {
+    width: 420px;
+    min-width: 360px;
+    flex-shrink: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  &__preview {
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+/* Responsive: stack vertically on small screens */
+@media (max-width: 768px) {
+  .workspace {
+    flex-direction: column;
+
+    &__chat {
+      width: 100%;
+      min-width: unset;
+      height: 50%;
+    }
+
+    &__preview {
+      height: 50%;
+    }
+  }
+}
