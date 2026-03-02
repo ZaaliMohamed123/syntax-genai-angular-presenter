@@ -1,11 +1,13 @@
-/** Production environment — swap keys via CI/CD pipeline */
+/**
+ * Production environment — swap keys via CI/CD pipeline
+ */
 export const environment = {
   production: true,
 
-  agentApiUrl:
-    'https://studio-api.ai.syntax-rnd.com/api/v1/agents/4e7191c2-c6bb-4724-9d88-171831cc1be3/invoke',
-  agentApiKey: 'sk-5oHIy5BRbuWTX8gecJ3mRxVYo0-bdrbGZI3jyn-iWc8',
+  // Configure via CI/CD environment variables
+  agentApiUrl: 'https://studio-api.ai.syntax-rnd.com/api/v1/agents/YOUR_AGENT_ID/invoke',
+  agentApiKey: 'sk-YOUR_API_KEY',
 
   pdfShiftUrl: 'https://api.pdfshift.io/v3/convert/pdf',
-  pdfShiftApiKey: 'sk_c61907760365407dff17f8006bfad4c973ab1908',
+  pdfShiftApiKey: 'sk_YOUR_PDFSHIFT_KEY',
 };

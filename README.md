@@ -1,107 +1,109 @@
 # Syntax Presenter
 
-A modern Angular 21 application for generating AI-powered presentations via the Syntax GenAI multi-agent orchestration system.
+An Angular 21 application that integrates with the Syntax GenAI multi-agent orchestration system to generate AI-powered presentations through a conversational interface.
+
+## Overview
+
+This project provides a modern web interface where users can chat with an AI agent to create professional presentations. The system uses a multi-agent architecture where:
+
+1. **PresentationComposerAgent** — The main orchestrator that coordinates sub-agents
+2. **Research Agents** — Gather information from internal/external sources
+3. **SlideArchitectAgent** — Plans the presentation structure
+4. **SlideDataCuratorAgent** — Creates the content
+5. **PresentationCoderAgent** — Generates HTML/CSS code
 
 ## Features
 
-- **AI-Powered Chat Interface** — Interact with the Syntax PresentationComposerAgent to generate professional presentations
-- **Live Preview** — See your presentation rendered in real-time as HTML/CSS
-- **Live Code Editor** — Edit the generated HTML/CSS directly and watch changes reflect instantly
-- **PDF Export** — Convert your presentation to PDF (via PDFShift API)
-- **Markdown Support** — Agent responses are beautifully rendered with markdown support
-- **Syntax Brand Design** — Enterprise-grade UI with your company's color palette
+- **Conversational Interface** — Chat with the AI to describe your presentation needs
+- **Live Preview** — See your presentation rendered in real-time
+- **Code Editor** — Edit the generated HTML/CSS directly
+- **PDF Export** — Convert presentations to PDF
+- **Markdown Support** — Beautiful rendering of AI responses
 
-## Architecture
+## Tech Stack
 
-```
-src/
-├── app/
-│   ├── core/
-│   │   ├── models/          # TypeScript interfaces (ChatMessage, AgentRequest, etc.)
-│   │   └── services/        # AgentService, PdfService, SessionService, PresentationStateService
-│   ├── features/
-│   │   ├── chat/           # Chat component with markdown rendering
-│   │   └── preview/        # Presentation preview + code editor + PDF export
-│   └── shared/
-│       └── workspace/      # Main layout: chat left, preview right
-├── environments/            # API configuration (keys, endpoints)
-└── styles.scss             # Global theme with Syntax brand tokens
-```
+- **Angular 21** — Latest stable with standalone components & signals
+- **ngx-markdown** — Markdown rendering
+- **Express.js** — Local proxy for CORS bypass
+- **PDFShift API** — HTML to PDF conversion
 
-## Prerequisites
+## Getting Started
+
+### Prerequisites
 
 - Node.js 18+
 - npm 9+
 
-## Getting Started
-
-### 1. Install Dependencies
+### Installation
 
 ```bash
 npm install
 ```
 
-### 2. Add Your Logo (Optional)
+### Configuration
 
-Place your company logo at:
-
-```
-public/logo/syntax-logo.png
-```
-
-### 3. Start the Proxy Server
-
-The proxy bypasses CORS for Azure Blob file downloads. Open a **separate terminal**:
+1. Copy the example environment file:
 
 ```bash
-node proxy.js
+cp src/environments/environment.example.ts src/environments/environment.ts
 ```
 
-You should see: `[Proxy] Server listening at http://localhost:3000`
-
-### 4. Start the Angular App
-
-In another terminal:
-
-```bash
-npx ng serve
-```
-
-Open `http://localhost:4200` in your browser.
-
-## Configuration
-
-### API Keys
-
-Edit `src/environments/environment.ts` to configure:
+2. Edit `src/environments/environment.ts` with your API keys:
 
 ```typescript
 export const environment = {
   production: false,
 
-  // Syntax GenAI Multi-Agent Orchestrator
-  agentApiUrl: 'https://studio-api.ai.syntax-rnd.com/api/v1/agents/.../invoke',
-  agentApiKey: 'sk-...',
+  // Get from your Syntax platform dashboard
+  agentApiUrl: 'https://studio-api.ai.syntax-rnd.com/api/v1/agents/YOUR_AGENT_ID/invoke',
+  agentApiKey: 'sk-YOUR_API_KEY',
 
-  // PDFShift for PDF generation
+  // Sign up at https://pdfshift.io
   pdfShiftUrl: 'https://api.pdfshift.io/v3/convert/pdf',
-  pdfShiftApiKey: 'sk_...',
+  pdfShiftApiKey: 'sk_YOUR_PDFSHIFT_KEY',
 };
 ```
 
-## Usage
+### Running the Application
 
-1. **Chat with the AI** — Describe the presentation you need (e.g., "Create a 6-slide executive presentation about SAP on AWS")
-2. **Review the Plan** — The agent shows you the slide structure for approval
+1. Start the proxy server (separate terminal):
+
+```bash
+node proxy.js
+```
+
+2. Start the Angular app:
+
+```bash
+npx ng serve
+```
+
+3. Open `http://localhost:4200`
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── core/
+│   │   ├── models/          # TypeScript interfaces
+│   │   └── services/        # API services
+│   ├── features/
+│   │   ├── chat/           # Chat component
+│   │   └── preview/        # Preview component
+│   └── shared/
+│       └── workspace/       # Main layout
+├── environments/            # API configuration
+└── styles.scss             # Global styles
+```
+
+## Usage Flow
+
+1. **Describe Your Presentation** — Type a description (e.g., "Create a 6-slide executive presentation about cloud migration")
+2. **Review the Plan** — The AI shows you the proposed slide structure
 3. **Approve** — Confirm to generate the full presentation
-4. **Preview** — Watch the rendered presentation appear in the right panel
+4. **Preview** — See the rendered presentation in the right panel
 5. **Export** — Download as HTML, TXT, or PDF
-
-### Keyboard Shortcuts
-
-- `Enter` — Send message
-- `Shift + Enter` — New line in input
-- `← →` — Navigate slides in preview
 
 ## Building for Production
 
@@ -109,14 +111,25 @@ export const environment = {
 npx ng build
 ```
 
-Output will be in `dist/syntax-presenter/`.
+Output: `dist/syntax-presenter/`
 
-## Tech Stack
+## API Integration
 
-- **Angular 21** — Latest stable with standalone components and signals
-- **ngx-markdown** — Markdown rendering in Angular
-- **Express.js** — Local proxy server for CORS bypass
-- **PDFShift API** — HTML to PDF conversion
+### Agent API
+
+The app communicates with the Syntax GenAI orchestrator:
+
+- **Endpoint**: `POST /api/v1/agents/{agent_id}/invoke`
+- **Headers**: `x-api-key: YOUR_KEY`
+- **Body**: `{ "input": [{"type": "text", "text": "..."}], "session_id": "..." }`
+
+### PDFShift API
+
+HTML to PDF conversion:
+
+- **Endpoint**: `POST https://api.pdfshift.io/v3/convert/pdf`
+- **Header**: `X-API-Key: YOUR_KEY`
+- **Body**: `{ "source": "<html>...</html>" }`
 
 ## License
 

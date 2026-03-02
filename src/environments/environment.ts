@@ -1,13 +1,18 @@
-/** Development environment configuration */
+/**
+ * Development environment configuration
+ * Copy this file to environment.ts and fill in your API keys:
+ *   cp src/environments/environment.example.ts src/environments/environment.ts
+ */
 export const environment = {
   production: false,
 
-  /** Syntax GenAI multi-agent orchestrator endpoint */
-  agentApiUrl:
-    'https://studio-api.ai.syntax-rnd.com/api/v1/agents/4e7191c2-c6bb-4724-9d88-171831cc1be3/invoke',
-  agentApiKey: 'sk-5oHIy5BRbuWTX8gecJ3mRxVYo0-bdrbGZI3jyn-iWc8',
+  // Syntax GenAI multi-agent orchestrator endpoint
+  // Get this from your Syntax platform dashboard
+  agentApiUrl: 'https://studio-api.ai.syntax-rnd.com/api/v1/agents/YOUR_AGENT_ID/invoke',
+  agentApiKey: 'sk-YOUR_API_KEY',
 
-  /** PDFShift HTML-to-PDF conversion */
+  // PDFShift HTML-to-PDF conversion
+  // Sign up at https://pdfshift.io
   pdfShiftUrl: 'https://api.pdfshift.io/v3/convert/pdf',
-  pdfShiftApiKey: 'sk_c61907760365407dff17f8006bfad4c973ab1908',
+  pdfShiftApiKey: 'sk_YOUR_PDFSHIFT_KEY',
 };
